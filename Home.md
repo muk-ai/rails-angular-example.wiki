@@ -13,13 +13,14 @@ sudo git clone git://github.com/sstephenson/rbenv.git /usr/local/rbenv
 sudo git clone git://github.com/sstephenson/ruby-build.git /usr/local/rbenv/plugins/ruby-build
 ```
 
-下記ファイルを作成する
-```/etc/profile.d/rbenv.sh
+```
+vim /etc/profile.d/rbenv.sh
 export RBENV_ROOT="/usr/local/rbenv"
 export PATH="${RBENV_ROOT}/bin:${PATH}"
 eval "$(rbenv init --no-rehash -)"
 ```
 
+setup ruby
 ```
 # source /etc/profile.d/rbenv.sh
 # rbenv install 2.4.2
