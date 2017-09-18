@@ -1,9 +1,32 @@
 
 ## server setup
 
-### ruby
+cloud: GCP  
+os image: Ubuntu 17.04
 
-rbenv & ruby
+### rbenv & ruby
+
+
+```
+sudo apt-get install git build-essential libssl-dev libreadline-dev
+sudo git clone git://github.com/sstephenson/rbenv.git /usr/local/rbenv
+sudo git clone git://github.com/sstephenson/ruby-build.git /usr/local/rbenv/plugins/ruby-build
+```
+
+下記ファイルを作成する
+```/etc/profile.d/rbenv.sh
+export RBENV_ROOT="/usr/local/rbenv"
+export PATH="${RBENV_ROOT}/bin:${PATH}"
+eval "$(rbenv init --no-rehash -)"
+```
+
+```
+# source /etc/profile.d/rbenv.sh
+# rbenv install 2.4.2
+# rbenv global 2.4.2
+# rbenv rehash
+# gem install bundler --no-ri --no-rdoc
+```
 
 ### mysql
 
@@ -11,11 +34,41 @@ rbenv & ruby
 apt-get install mysql-server
 ```
 
-utf8mb4の設定をしたかったが、一筋縄でいかなそうだった。
+utf8mb4の設定をしたかったが、一筋縄でいかなそうだった。  
 今必要としていないのでdefaultから変更せず。
 
 ### nginx
 
 ```
 apt-get install nginx
+```
+
+/etc/nginx/conf.d/rails-angular-example.conf
+```
+upstream rails-angular-example {
+    server unix:/var/www/rails-angular-example/shared/tmp/sockets/rails-angular-example-puma.sock fail_timeout=0;
+}
+
+server {
+    listen 80;
+    server_name IPアドレス
+    root /var/www/rails-angular-example/current/public;
+
+    location ~ ^/assets/ {
+      root /var/www/rails-angular-example/current/public;
+    }
+
+    try_files $uri/index.html $uri @rails-angular-example;
+
+    location / {
+        proxy_pass http://rails-angular-example;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Host $http_host;
+        proxy_redirect off;
+    }
+
+    error_page 500 502 503 504 /500.html;
+    client_max_body_size 4G;
+    keepalive_timeout 10;
+}
 ```
