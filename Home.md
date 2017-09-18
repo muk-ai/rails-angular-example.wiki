@@ -73,3 +73,12 @@ server {
     keepalive_timeout 10;
 }
 ```
+
+## create deploy user
+
+```
+chown -R www-data:www-data /var/www/
+chmod -R 770 /var/www/
+useradd deploy
+gpasswd -a deploy www-data
+```
