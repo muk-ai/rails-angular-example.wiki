@@ -32,7 +32,7 @@ setup ruby
 ### mysql
 
 ```
-apt-get install mysql-server
+apt-get install mysql-server libmysqlclient-dev
 ```
 
 utf8mb4の設定をしたかったが、一筋縄でいかなそうだった。  
