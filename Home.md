@@ -47,7 +47,7 @@ apt-get install nginx
 /etc/nginx/conf.d/rails-angular-example.conf
 ```
 upstream rails-angular-example {
-    server unix:/var/www/rails-angular-example/shared/tmp/sockets/rails-angular-example-puma.sock fail_timeout=0;
+    server unix:/var/www/rails-angular-example/shared/tmp/sockets/puma.sock fail_timeout=0;
 }
 
 server {
