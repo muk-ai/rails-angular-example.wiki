@@ -79,6 +79,12 @@ server {
 ```
 chown -R www-data:www-data /var/www/
 chmod -R 770 /var/www/
-useradd deploy
+useradd -s /bin/bash deploy
 gpasswd -a deploy www-data
+```
+
+`deploy` userでloginできるようにしておく
+```
+su deploy
+ssh-keygen
 ```
