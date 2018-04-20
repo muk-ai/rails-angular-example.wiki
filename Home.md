@@ -14,11 +14,13 @@ sudo git clone git://github.com/sstephenson/ruby-build.git /usr/local/rbenv/plug
 ```
 
 ```
-vim /etc/profile.d/rbenv.sh
+cat << 'EOS' > aaa.txt
 export RBENV_ROOT="/usr/local/rbenv"
 export PATH="${RBENV_ROOT}/bin:${PATH}"
 eval "$(rbenv init --no-rehash -)"
+EOS
 ```
+
 
 setup ruby
 ```
