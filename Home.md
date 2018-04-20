@@ -13,6 +13,7 @@ sudo git clone git://github.com/sstephenson/rbenv.git /usr/local/rbenv
 sudo git clone git://github.com/sstephenson/ruby-build.git /usr/local/rbenv/plugins/ruby-build
 ```
 
+rootで作業するので　sudoは省略
 ```
 cat << 'EOS' > aaa.txt
 export RBENV_ROOT="/usr/local/rbenv"
