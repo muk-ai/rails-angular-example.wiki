@@ -6,6 +6,7 @@ os image: Ubuntu 17.04
 
 ### rbenv & ruby
 
+rbenvは system wide install
 
 ```
 sudo apt-get install git build-essential libssl-dev libreadline-dev
