@@ -39,6 +39,7 @@ setup ruby
 
 ```
 apt-get install mysql-server libmysqlclient-dev
+# yum install mariadb-server mariadb-devel
 ```
 
 utf8mb4の設定をしたかったが、一筋縄でいかなそうだった。  
