@@ -16,7 +16,7 @@ sudo git clone git://github.com/sstephenson/ruby-build.git /usr/local/rbenv/plug
 
 rootで作業するので　sudoは省略
 ```
-cat << 'EOS' > aaa.txt
+cat << 'EOS' > /etc/profile.d/rbenv.sh
 export RBENV_ROOT="/usr/local/rbenv"
 export PATH="${RBENV_ROOT}/bin:${PATH}"
 eval "$(rbenv init --no-rehash -)"
