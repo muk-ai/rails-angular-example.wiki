@@ -10,7 +10,7 @@ rbenvは system wide install
 
 ```
 sudo apt-get install git build-essential libssl-dev libreadline-dev
-# sudo yum install git gcc gcc-c++ openssl-devel readline-devel
+# sudo yum install git gcc gcc-c++ openssl-devel readline-devel bzip2
 sudo git clone git://github.com/sstephenson/rbenv.git /usr/local/rbenv
 sudo git clone git://github.com/sstephenson/ruby-build.git /usr/local/rbenv/plugins/ruby-build
 ```
